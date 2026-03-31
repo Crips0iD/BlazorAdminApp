@@ -1,0 +1,38 @@
+﻿@page "/admin"
+@attribute [Authorize(Roles = "Administrator")]
+@using Microsoft.AspNetCore.Authorization
+
+<PageTitle>Админ панель</PageTitle>
+
+<div class="admin-container">
+    <h1>Панель администратора</h1>
+
+    <div class="admin-card">
+        <h3>Управление данными</h3>
+        <button class="btn btn-success" @onclick="ImportData">
+            Данные
+        </button>
+
+        @if (Message != "")
+        {
+            <div class="alert alert-info mt-3">@Message</div>
+        }
+    </div>
+
+    <div class="admin-card">
+        <h3>Информация</h3>
+        <p>Добро пожаловать в панель администратора!</p>
+    </div>
+</div>
+
+@code {
+    private string Message = "";
+
+    private async Task ImportData()
+    {
+
+        Message = "Прогрузка данных завершена";
+        await Task.Delay(3000);
+        Message = "";
+    }
+}
